@@ -1,18 +1,18 @@
-# สร้างเว็บไซต์และเผยแพร่ขึ้น GitHub Pages อัตโนมัติทุกครั้งที่อัปเดตโค้ดในสาขา main
+# สร้างเว็บไซต์ แล้วส่งขึ้นสาขา gh-pages ทุกครั้งที่อัปเดตโค้ดในสาขา main
+# GitHub Pages จะเผยแพร่จากสาขา gh-pages ให้อัตโนมัติ
+# ลิงก์เว็บ: https://chinnawatjampasri-del.github.io/tiew-kohkret/
 name: เผยแพร่เว็บไซต์ (GitHub Pages)
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,20 +21,14 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - id: pages
-        uses: actions/configure-pages@v5
       - run: node tools/build.mjs
         env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      - name: ส่งขึ้นสาขา gh-pages
+        run: |
+          cd dist
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "เผยแพร่จาก ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages

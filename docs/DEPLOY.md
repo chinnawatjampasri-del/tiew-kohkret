@@ -20,8 +20,9 @@
 3. อัปโหลดโค้ด เลือกได้ 2 วิธี:
    - **ให้ Claude ทำให้:** บอก Claude ว่า "สร้าง repo `ชื่อผู้ใช้/tiew-kohkret` แล้ว" Claude จะเพิ่ม repo เข้าเซสชัน แล้วอัปโหลดโค้ดให้
    - **ทำเอง:** ในหน้า repo กด **uploading an existing file** แล้วลากไฟล์ทั้งหมดในโฟลเดอร์ `kohkret-map` วางลงไป (ยกเว้น `node_modules` และ `dist`)
-4. ไปที่ **Settings → Pages** ตรง Source เลือก **GitHub Actions**
-5. รอ 1–2 นาที (ดูความคืบหน้าได้ที่แท็บ **Actions**) เว็บไซต์จะขึ้นที่
+4. ระบบ (แท็บ **Actions**) จะสร้างเว็บแล้วส่งขึ้นสาขา `gh-pages` ให้เอง
+   ถ้าเว็บยังไม่ขึ้น ไปที่ **Settings → Pages** ตรง Source เลือก **Deploy from a branch** → สาขา **gh-pages** / **(root)** → Save
+5. รอ 1–2 นาที เว็บไซต์จะขึ้นที่
    **`https://ชื่อผู้ใช้.github.io/tiew-kohkret/`**
 
 ทุกครั้งที่แก้โค้ดใน repo เว็บไซต์จะอัปเดตเองอัตโนมัติ
